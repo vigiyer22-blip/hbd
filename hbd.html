@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Case File: Qissa Zakhmi Aashiq Ka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0D10;
+    --panel:#171B20;
+    --panel-2:#1D2229;
+    --lamp:#E8A33D;
+    --lamp-dim:#8a6224;
+    --alert:#9C2B2B;
+    --paper:#EDE7D9;
+    --steel:#4B5560;
+    --steel-dim:#2b333c;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#000;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--paper);
+    display:flex;
+    justify-content:center;
+    min-height:100vh;
+  }
+  #frame{
+    width:100%;
+    max-width:520px;
+    min-height:100vh;
+    background:var(--ink);
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* ---------- Cover / intro ---------- */
+  #cover{
+    position:absolute;
+    inset:0;
+    z-index:50;
+    background:radial-gradient(ellipse at 50% 30%, #1a1f26 0%, #0B0D10 70%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:24px;
+    cursor:pointer;
+  }
+  #cover .folder-label{
+    font-family:'Special Elite',monospace;
+    font-size:12px;
+    letter-spacing:3px;
+    color:var(--steel);
+    margin-bottom:10px;
+  }
+  #cover h1{
+    font-family:'Special Elite',monospace;
+    font-size:30px;
+    line-height:1.3;
+    color:var(--paper);
+    margin:0 0 6px;
+    max-width:360px;
+  }
+  #cover .sub{
+    font-size:13px;
+    color:var(--steel);
+    margin-bottom:34px;
+  }
+  #stamp{
+    font-family:'Special Elite',monospace;
+    font-size:22px;
+    letter-spacing:4px;
+    color:var(--alert);
+    border:4px solid var(--alert);
+    padding:10px 22px;
+    border-radius:4px;
+    transform:rotate(-8deg) scale(2.4);
+    opacity:0;
+    transition:transform .35s cubic-bezier(.2,1.4,.4,1), opacity .2s;
+  }
+  #cover.stamped #stamp{transform:rotate(-8deg) scale(1);opacity:1;}
+  #cover .tap-hint{
+    margin-top:40px;
+    font-size:12px;
+    color:var(--steel);
+    letter-spacing:1px;
+    opacity:0;
+    animation:none;
+  }
+  #cover.stamped .tap-hint{opacity:1;animation:pulse 1.8s ease-in-out infinite;}
+
+  @keyframes pulse{0%,100%{opacity:.35;}50%{opacity:1;}}
+
+  /* ---------- Header ---------- */
+  #header{
+    flex-shrink:0;
+    background:var(--panel);
+    border-bottom:1px solid var(--steel-dim);
+  }
+  #header-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 16px 4px;
+    font-family:'Special Elite',monospace;
+    font-size:11px;
+    letter-spacing:1.5px;
+    color:var(--steel);
+  }
+  #header .case-no{color:var(--lamp);}
+  #header .scene-count{color:var(--paper);}
+  #scene-meta{
+    padding:0 16px 8px;
+    font-size:10px;
+    letter-spacing:1px;
+    color:var(--steel);
+    text-transform:uppercase;
+  }
+
+  /* ---------- Stage ---------- */
+  #stage{
+    position:relative;
+    flex:1;
+    min-height:420px;
+    overflow:hidden;
+    cursor:pointer;
+  }
+  .backdrop{
+    position:absolute;inset:0;
+    transition:opacity .4s ease;
+  }
+  .grain{
+    position:absolute;inset:0;
+    background-image:radial-gradient(rgba(0,0,0,.3) 1px, transparent 1.4px);
+    background-size:4px 4px;
+    mix-blend-mode:multiply;
+    opacity:.4;
+    pointer-events:none;
+  }
+  .vignette{
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(0,0,0,.55) 100%);
+    pointer-events:none;
+  }
+
+  .bg-bureau{
+    background:linear-gradient(180deg, #1a1f26 0%, #0e1116 100%);
+  }
+  .bg-divider{
+    background:linear-gradient(180deg, #0a0d13 0%, #05070a 100%);
+  }
+  .bg-shop{
+    background:linear-gradient(180deg, #201a12 0%, #0e0a06 100%);
+  }
+  .bg-street{
+    background:linear-gradient(180deg, #14181d 0%, #08090b 100%);
+  }
+  .bg-lab{
+    background:linear-gradient(180deg, #10181c 0%, #060a0c 100%);
+  }
+  .bg-house{
+    background:linear-gradient(180deg, #0c0e14 0%, #040508 100%);
+  }
+  .siren{
+    position:absolute; inset:0;
+    animation:siren 2.4s linear infinite;
+    pointer-events:none;
+    mix-blend-mode:screen;
+  }
+  @keyframes siren{
+    0%,100%{background:radial-gradient(circle at 15% 20%, rgba(180,30,40,.28), transparent 40%);}
+    50%{background:radial-gradient(circle at 85% 20%, rgba(40,70,160,.28), transparent 40%);}
+  }
+
+  /* ---------- Characters ---------- */
+  #cast{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+  }
+  .figure-slot{
+    position:absolute;
+    transform:translate(-50%,-50%);
+    text-align:center;
+  }
+  .figure-inner{
+    transition:transform .25s ease, opacity .25s ease, filter .25s ease;
+    opacity:.55;
+    filter:brightness(.7) saturate(.85);
+  }
+  .figure-inner.active{opacity:1;filter:brightness(1) saturate(1);transform:translateY(-5px);}
+  .figure-inner.lying{transform:rotate(-80deg);}
+  .figure-inner.lying.active{transform:rotate(-80deg) translateY(-6px);}
+  .figure-inner svg{display:block;width:100%;}
+  .figure-shadow{
+    width:60%;
+    height:12px;
+    margin:2px auto 0;
+    background:radial-gradient(ellipse, rgba(0,0,0,.55), transparent 75%);
+    border-radius:50%;
+  }
+  .figure-name{
+    font-size:8px;
+    letter-spacing:.3px;
+    color:var(--steel);
+    margin-top:1px;
+    white-space:nowrap;
+  }
+  .figure-slot.active .figure-name{color:var(--lamp);}
+
+  /* ---------- Dialogue / narration ---------- */
+  #textzone{
+    position:absolute;
+    inset:0;
+    z-index:5;
+    pointer-events:none;
+  }
+  .narration{
+    position:absolute;
+    font-style:italic;
+    font-size:13px;
+    letter-spacing:.5px;
+    line-height:1.5;
+    color:var(--lamp);
+    text-align:center;
+    padding:8px 16px;
+    background:rgba(11,13,16,.6);
+    border:1px solid rgba(232,163,61,.3);
+    border-radius:4px;
+    text-transform:uppercase;
+  }
+  .bubble{
+    position:absolute;
+    background:var(--paper);
+    color:#20241f;
+    border-radius:12px;
+    border:3px solid #100c08;
+    padding:11px 13px;
+    box-shadow:0 6px 18px rgba(0,0,0,.5);
+  }
+  .bubble .speaker{
+    font-family:'Special Elite',monospace;
+    font-size:11px;
+    letter-spacing:1px;
+    color:var(--alert);
+    display:block;
+    margin-bottom:3px;
+  }
+  .bubble .line{
+    font-size:14px;
+    line-height:1.4;
+  }
+  .bubble.bubble-above::before{
+    content:'';
+    position:absolute;
+    left:calc(var(--tail-left, 34px) - 3px); bottom:-15px;
+    border-width:13px 11px 0 0;
+    border-style:solid;
+    border-color:#100c08 transparent transparent transparent;
+  }
+  .bubble.bubble-above::after{
+    content:'';
+    position:absolute;
+    left:var(--tail-left, 34px); bottom:-9px;
+    border-width:10px 8px 0 0;
+    border-style:solid;
+    border-color:var(--paper) transparent transparent transparent;
+  }
+  .bubble.bubble-below::before{
+    content:'';
+    position:absolute;
+    left:calc(var(--tail-left, 34px) - 3px); top:-15px;
+    border-width:0 11px 13px 0;
+    border-style:solid;
+    border-color:transparent transparent #100c08 transparent;
+  }
+  .bubble.bubble-below::after{
+    content:'';
+    position:absolute;
+    left:var(--tail-left, 34px); top:-9px;
+    border-width:0 8px 10px 0;
+    border-style:solid;
+    border-color:transparent transparent var(--paper) transparent;
+  }
+
+  /* ---------- Figure entrance ---------- */
+  .figure-slot.just-entered{
+    animation:figureEnter .5s ease;
+  }
+  @keyframes figureEnter{
+    0%{opacity:0;transform:translate(-50%,-50%) translateY(10px) scale(.85);}
+    100%{opacity:1;transform:translate(-50%,-50%) translateY(0) scale(1);}
+  }
+  .figure-slot.bolt-catch{
+    animation:boltCatch .6s cubic-bezier(.3,.1,.3,1);
+  }
+  @keyframes boltCatch{
+    0%{transform:translate(-50%,-50%);}
+    30%{transform:translate(calc(-50% + 34px),-50%) rotate(-4deg);}
+    55%{transform:translate(calc(-50% + 40px),-50%) rotate(-6deg);}
+    75%{transform:translate(calc(-50% + 12px),-50%) rotate(3deg);}
+    100%{transform:translate(-50%,-50%) rotate(0deg);}
+  }
+  .figure-slot.lunge{
+    animation:lunge .6s cubic-bezier(.3,.1,.3,1);
+  }
+  @keyframes lunge{
+    0%{transform:translate(-50%,-50%);}
+    40%{transform:translate(calc(-50% + 16px),-50%);}
+    100%{transform:translate(-50%,-50%);}
+  }
+  #stage.screen-shake{
+    animation:screenShake .5s cubic-bezier(.3,.1,.3,1);
+  }
+  @keyframes screenShake{
+    0%,100%{transform:translate(0,0);}
+    20%{transform:translate(-6px,3px);}
+    40%{transform:translate(6px,-3px);}
+    60%{transform:translate(-4px,2px);}
+    80%{transform:translate(4px,-2px);}
+  }
+  .figure-slot.slap-hit .figure-inner{
+    animation:slapHit .7s cubic-bezier(.3,.1,.3,1);
+  }
+  @keyframes slapHit{
+    0%{transform:rotate(0deg);filter:brightness(1);}
+    15%{transform:rotate(-8deg);filter:brightness(2.2);}
+    35%{transform:rotate(6deg);filter:brightness(1.4);}
+    100%{transform:rotate(0deg);filter:brightness(1);}
+  }
+
+  /* ---------- Advance hint ---------- */
+  #advance-hint{
+    position:absolute;
+    right:14px; top:12px;
+    font-family:'Special Elite',monospace;
+    font-size:11px;
+    color:var(--lamp);
+    letter-spacing:1px;
+    display:flex;
+    align-items:center;
+    gap:5px;
+    opacity:.85;
+    z-index:6;
+    background:rgba(11,13,16,.55);
+    padding:4px 8px;
+    border-radius:5px;
+  }
+  #advance-hint .chev{animation:chev 1.3s ease-in-out infinite;}
+  @keyframes chev{0%,100%{transform:translateX(0);opacity:.5;}50%{transform:translateX(4px);opacity:1;}}
+
+  /* ---------- Hotspot ---------- */
+  .hotspot{
+    position:absolute;
+    z-index:7;
+    width:52px;height:52px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(232,163,61,.14);
+    border:2px solid var(--lamp);
+    cursor:pointer;
+    animation:hotpulse 1.6s ease-in-out infinite;
+  }
+  .hotspot svg{width:24px;height:24px;fill:var(--lamp);}
+  @keyframes hotpulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(232,163,61,.4);}
+    50%{box-shadow:0 0 0 10px rgba(232,163,61,0);}
+  }
+  .hotspot-label{
+    position:absolute;
+    z-index:7;
+    font-family:'Special Elite',monospace;
+    font-size:10.5px;
+    color:var(--lamp);
+    background:rgba(11,13,16,.7);
+    padding:3px 8px;
+    border-radius:4px;
+    white-space:nowrap;
+  }
+
+  /* ---------- Puzzle modal ---------- */
+  #puzzle-overlay{
+    position:absolute; inset:0;
+    background:rgba(4,5,6,.78);
+    z-index:20;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+  #puzzle-overlay.show{display:flex;}
+  #puzzle-card{
+    background:var(--paper);
+    color:#2a281f;
+    border-radius:6px;
+    width:100%;
+    max-width:420px;
+    padding:18px 16px 16px;
+    position:relative;
+    box-shadow:0 20px 50px rgba(0,0,0,.6);
+    border:3px solid #100c08;
+  }
+  #puzzle-card::before{
+    content:'EVIDENCE BOARD';
+    font-family:'Special Elite',monospace;
+    font-size:11px;
+    letter-spacing:2px;
+    color:var(--alert);
+    display:block;
+    margin-bottom:10px;
+  }
+  #puzzle-title{
+    font-family:'Special Elite',monospace;
+    font-size:16px;
+    margin:0 0 4px;
+    color:#20241f;
+  }
+  #puzzle-desc{
+    font-size:12.5px;
+    color:#514d3f;
+    margin:0 0 14px;
+    line-height:1.5;
+  }
+  #puzzle-close{
+    position:absolute; top:14px; right:14px;
+    background:none;border:none;
+    font-family:'Special Elite',monospace;
+    font-size:14px;color:#8a8570;
+    cursor:pointer;
+  }
+  .assembled-row{
+    display:flex;flex-wrap:wrap;gap:6px;
+    min-height:38px;
+    padding:8px;
+    background:#e2dcc8;
+    border:1px dashed #b7ae8f;
+    border-radius:6px;
+    margin-bottom:12px;
+  }
+  .pool-row{
+    display:flex;flex-wrap:wrap;gap:6px;
+    margin-bottom:14px;
+  }
+  .clue-box{
+    background:#e2dcc8;
+    border:1px dashed #b7ae8f;
+    border-radius:6px;
+    padding:10px 12px;
+    margin-bottom:12px;
+  }
+  .clue-line{
+    font-size:12.5px;
+    line-height:1.5;
+    color:#3a3524;
+    padding:3px 0;
+  }
+  .clue-line::before{
+    content:'\2022  ';
+    color:var(--alert);
+    font-weight:bold;
+  }
+  .puzzle-subhead{
+    font-family:'Special Elite',monospace;
+    font-size:11px;
+    letter-spacing:.5px;
+    color:#514d3f;
+    margin:0 0 6px;
+  }
+  .option-btn{
+    width:100%;
+    text-align:left;
+  }
+  .frag{
+    font-size:12.5px;
+    padding:7px 10px;
+    background:#fff;
+    border:1px solid #c9c2a9;
+    border-radius:5px;
+    cursor:pointer;
+    user-select:none;
+    transition:transform .12s ease;
+  }
+  .frag:active{transform:scale(.95);}
+  .frag.placed{background:var(--lamp);border-color:var(--lamp-dim);color:#2a1f08;}
+  #puzzle-error{
+    font-size:12px;
+    color:var(--alert);
+    margin:-6px 0 10px;
+    min-height:14px;
+  }
+  #puzzle-submit{
+    font-family:'Special Elite',monospace;
+    font-size:13px;
+    letter-spacing:1px;
+    background:#20241f;
+    color:var(--paper);
+    border:none;
+    padding:10px 18px;
+    border-radius:5px;
+    cursor:pointer;
+    width:100%;
+  }
+  #puzzle-submit:active{transform:scale(.98);}
+
+  #puzzle-solved-stamp{
+    position:absolute;
+    top:40%; left:50%;
+    transform:translate(-50%,-50%) rotate(-10deg) scale(2.2);
+    font-family:'Special Elite',monospace;
+    font-size:26px;
+    letter-spacing:3px;
+    color:var(--alert);
+    border:4px solid var(--alert);
+    padding:8px 16px;
+    border-radius:4px;
+    opacity:0;
+    pointer-events:none;
+    transition:transform .3s cubic-bezier(.2,1.4,.4,1), opacity .2s;
+  }
+  #puzzle-solved-stamp.show{opacity:1;transform:translate(-50%,-50%) rotate(-10deg) scale(1);}
+
+  .shake{animation:shake .32s;}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-6px);}
+    75%{transform:translateX(6px);}
+  }
+
+  /* ---------- Finale ---------- */
+  #eop{
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at 50% 40%, #1a1f26 0%, var(--ink) 70%);
+    z-index:40;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:30px;
+  }
+  #eop.show{display:flex;}
+  #eop-stamp{
+    font-family:'Special Elite',monospace;
+    font-size:24px;
+    letter-spacing:4px;
+    color:var(--alert);
+    border:4px solid var(--alert);
+    padding:10px 22px;
+    border-radius:4px;
+    transform:rotate(-8deg) scale(2.4);
+    opacity:0;
+    animation:stampIn .4s cubic-bezier(.2,1.4,.4,1) forwards;
+  }
+  @keyframes stampIn{
+    0%{transform:rotate(-8deg) scale(2.4);opacity:0;}
+    100%{transform:rotate(-8deg) scale(1);opacity:1;}
+  }
+  #eop-title{
+    font-family:'Special Elite',monospace;
+    color:var(--paper);
+    font-size:22px;
+    margin-top:32px;
+    opacity:0;
+    animation:titleIn 1s ease forwards;
+    animation-delay:.9s;
+  }
+  @keyframes titleIn{
+    0%{opacity:0;transform:translateY(8px);}
+    100%{opacity:1;transform:translateY(0);}
+  }
+
+  /* ---------- Letter (birthday note) ---------- */
+  #letter-cta-wrap{
+    position:absolute;
+    right:14px; bottom:14px;
+    z-index:8;
+    display:none;
+  }
+  #letter-cta-wrap.show{display:block;}
+  #letter-cta{
+    font-family:'Special Elite',monospace;
+    font-size:13px;
+    letter-spacing:.5px;
+    background:var(--lamp);
+    color:#20150a;
+    border:3px solid #100c08;
+    padding:10px 16px;
+    border-radius:8px;
+    cursor:pointer;
+    box-shadow:0 6px 16px rgba(0,0,0,.5);
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  #letter-overlay{
+    position:absolute; inset:0;
+    background:rgba(4,5,6,.9);
+    z-index:30;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+  }
+  #letter-overlay.show{display:flex;}
+  #letter-paper{
+    background:var(--paper);
+    color:#2a281f;
+    border:3px solid #100c08;
+    border-radius:6px;
+    width:100%;
+    height:100%;
+    max-width:480px;
+    padding:20px 20px 24px;
+    overflow-y:auto;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);
+  }
+  #letter-tag{
+    font-family:'Special Elite',monospace;
+    font-size:10px;
+    letter-spacing:2px;
+    color:var(--alert);
+    margin-bottom:16px;
+  }
+  #letter-content{
+    font-size:14.5px;
+    line-height:1.7;
+  }
+  #letter-content p{
+    margin:0 0 14px;
+  }
+  #letter-content .definition{
+    font-style:italic;
+    background:#e2dcc8;
+    border-left:3px solid var(--alert);
+    padding:10px 12px;
+    margin:0 0 14px;
+    font-size:13.5px;
+  }
+  #letter-content .signoff{
+    margin-top:22px;
+    font-family:'Special Elite',monospace;
+    font-size:14px;
+  }
+  #letter-return{
+    display:block;
+    width:100%;
+    margin-top:20px;
+    font-family:'Special Elite',monospace;
+    font-size:13px;
+    letter-spacing:1px;
+    background:#20241f;
+    color:var(--paper);
+    border:none;
+    padding:12px 18px;
+    border-radius:6px;
+    cursor:pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .hotspot, #advance-hint .chev, #cover .tap-hint, .siren, #letter-cta{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+<div id="frame">
+
+  <div id="cover">
+    <div class="folder-label">CID &middot; SPECIAL FILES DIVISION</div>
+    <h1>Qissa Zakhmi Aashiq Ka</h1>
+    <div class="sub">Case File No. 0208</div>
+    <div id="stamp">CONFIDENTIAL</div>
+    <div class="tap-hint">tap anywhere to open the file</div>
+  </div>
+
+  <div id="header">
+    <div id="header-top">
+      <span class="case-no">CASE FILE NO. 0208</span>
+      <span class="scene-count" id="scene-count">SCENE 01/10</span>
+    </div>
+    <div id="scene-meta">CID BUREAU</div>
+  </div>
+
+  <div id="stage">
+    <div id="backdrop-layer"></div>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+    <div id="props-layer"></div>
+    <div id="hotspot-layer"></div>
+    <div id="cast"></div>
+    <div id="textzone"></div>
+    <div id="advance-hint"><span>tap to continue</span><span class="chev">&rsaquo;</span></div>
+  </div>
+
+  <div id="puzzle-overlay">
+    <div id="puzzle-card">
+      <button id="puzzle-close">&#10005;</button>
+      <h3 id="puzzle-title"></h3>
+      <p id="puzzle-desc"></p>
+      <div id="puzzle-body"></div>
+      <div id="puzzle-error"></div>
+      <button id="puzzle-submit">Submit to case file</button>
+      <div id="puzzle-solved-stamp">SOLVED</div>
+    </div>
+  </div>
+
+  <div id="letter-cta-wrap">
+    <button id="letter-cta">Read full confession</button>
+  </div>
+
+  <div id="letter-overlay">
+    <div id="letter-paper">
+      <div id="letter-tag">PERSONAL EVIDENCE &middot; HANDLE WITH CARE</div>
+      <div id="letter-content"></div>
+      <button id="letter-return">Return to game</button>
+    </div>
+  </div>
+
+  <div id="eop">
+    <div id="eop-stamp">CASE CLOSED</div>
+    <h2 id="eop-title">Happy Birthday, Anushka.</h2>
+  </div>
+
+</div>
+
+<script>
+(function(){
+
+  var CHAR = {
+    acp:{name:'PRADYUMAN', skin:'#c9a074', uniform:'#2b3542', accent:'#7f8a99', hair:'combedback', hairColor:'#1e160f', jaw:'square', props:['mustache']},
+    daya:{name:'DAYA', skin:'#8a5a3a', uniform:'#241f1c', accent:'#b0693f', hair:'shortcombed', hairColor:'#12100c', jaw:'square', props:['broad']},
+    abhijeet:{name:'ABHIJEET', skin:'#c99a6b', uniform:'#243447', accent:'#5b7a9c', hair:'swept', hairColor:'#1c130b', jaw:'slim', props:['tie']},
+    freddy:{name:'FREDDY', skin:'#c9915f', uniform:'#33402f', accent:'#7a9c6b', hair:'wavyback', hairColor:'#2a1f13', jaw:'round', props:['mustache']},
+    pankaj:{name:'PANKAJ', skin:'#d1a878', uniform:'#3d3620', accent:'#9c8a5b', hair:'shortside', hairColor:'#241a10', jaw:'normal', props:['notepad','glasses']},
+    chatur:{name:'CHATUR', skin:'#caa06e', uniform:'#7a715f', accent:'#8a7f9c', hair:'chaturflop', hairColor:'#1c150d', jaw:'normal', props:['bandage']},
+    salunkhe:{name:'SALUNKHE', skin:'#c9a074', uniform:'#5c4a34', accent:'#8a8060', hair:'thinning', hairColor:'#26201a', jaw:'round', props:['mustache','glasses','vest']},
+    rancho:{name:'RANCHO', skin:'#c9915f', uniform:'#a67a2e', accent:'#c9a05a', hair:'tousled', hairColor:'#201a12', jaw:'round', props:[]},
+    farhan:{name:'FARHAN', skin:'#caa06e', uniform:'#3a5a68', accent:'#6a8c96', hair:'neatside', hairColor:'#1c150d', jaw:'slim', props:['glasses']},
+    florist_a:{name:'FLORIST', skin:'#b98858', uniform:'#5c4a34', accent:'#8a8060', hair:'shortside', hairColor:'#26201a', jaw:'round', props:['apron']},
+    florist_b:{name:'FLORIST', skin:'#c9a074', uniform:'#4a3c28', accent:'#8a8060', hair:'shortcombed', hairColor:'#241d16', jaw:'square', props:['apron','mustache']},
+    florist_c:{name:'FLORIST', skin:'#8a5a3a', uniform:'#6a5232', accent:'#8a8060', hair:'wavyback', hairColor:'#1c150d', jaw:'normal', props:['apron']},
+    ramesh:{name:'RAMESH', skin:'#c9a074', uniform:'#5c4a34', accent:'#8a8060', hair:'thinning', hairColor:'#241d16', jaw:'round', props:['apron']},
+    student_girl:{name:'STUDENT', skin:'#c9a074', uniform:'#8a3050', accent:'#b06a80', hair:'ponytail', hairColor:'#1c130b', jaw:'normal', props:[]},
+    student_boy:{name:'STUDENT', skin:'#b98858', uniform:'#2a6a5c', accent:'#5a9a88', hair:'tousled', hairColor:'#201a12', jaw:'normal', props:[]}
+  };
+
+  var INK = '#100c08';
+
+  function shade(hex, percent){
+    var n = parseInt(hex.slice(1), 16);
+    var r = Math.max(0, Math.min(255, ((n >> 16) & 0xff) + percent));
+    var g = Math.max(0, Math.min(255, ((n >> 8) & 0xff) + percent));
+    var b = Math.max(0, Math.min(255, (n & 0xff) + percent));
+    return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  }
+
+  function jawShape(style, skin){
+    switch(style){
+      case 'square':
+        return '<path d="M17 52 L17 78 Q17 97 40 101 L68 101 Q91 97 91 78 L91 52 Z" fill="' + skin + '" stroke="' + INK + '" stroke-width="3"/>';
+      case 'slim':
+        return '<path d="M22 50 L22 74 Q22 90 54 96 Q86 90 86 74 L86 50 Z" fill="' + skin + '" stroke="' + INK + '" stroke-width="3"/>';
+      case 'round':
+        return '<path d="M17 50 L17 78 Q17 100 54 104 Q91 100 91 78 L91 50 Z" fill="' + skin + '" stroke="' + INK + '" stroke-width="3"/>';
+      default:
+        return '<path d="M20 50 L20 76 Q20 94 54 99 Q88 94 88 76 L88 50 Z" fill="' + skin + '" stroke="' + INK + '" stroke-width="3"/>';
+    }
+  }
+  function hairShape(style, color){
+    var s = '';
+    switch(style){
+      case 'combedback':
+        s = '<path d="M11 44 Q9 6 54 4 Q99 6 97 44 Q92 18 66 14 Q84 24 90 38 Q76 12 54 12 Q32 12 20 30 Q14 20 11 44Z" fill="' + color + '"/>'
+          + '<path d="M46 8 Q52 16 58 14" fill="none" stroke="' + shade(color, 40) + '" stroke-width="1.6" opacity="0.6"/>';
+        break;
+      case 'shortcombed':
+        s = '<path d="M12 40 Q11 8 54 6 Q97 8 96 40 Q90 20 60 16 Q78 24 84 34 Q66 14 54 14 Q34 14 22 28 Q14 22 12 40Z" fill="' + color + '"/>';
+        break;
+      case 'swept':
+        s = '<path d="M12 40 Q6 4 46 2 Q34 14 30 26 Q54 8 88 10 Q100 12 96 30 Q86 16 58 18 Q90 22 92 38 Q68 10 40 22 Q20 30 12 40Z" fill="' + color + '"/>';
+        break;
+      case 'wavyback':
+        s = '<path d="M10 42 Q6 6 54 4 Q102 6 98 42 Q96 22 84 16 Q92 26 90 36 Q80 12 66 12 Q76 20 74 28 Q62 10 46 12 Q54 18 52 24 Q38 10 24 18 Q30 24 28 30 Q16 20 10 42Z" fill="' + color + '"/>';
+        break;
+      case 'shortside':
+        s = '<path d="M13 40 Q12 10 48 6 Q56 12 50 20 Q70 8 92 20 Q98 26 93 38 Q88 18 58 15 Q34 13 22 26 Q14 32 13 40Z" fill="' + color + '"/>';
+        break;
+      case 'chaturflop':
+        s = '<path d="M13 42 Q12 10 46 6 Q70 4 88 18 Q96 24 92 38 Q84 16 54 14 Q34 14 24 24 Q40 12 30 10 Q16 14 13 42Z" fill="' + color + '"/>'
+          + '<path d="M30 10 Q22 20 24 34 Q16 26 18 14 Q22 8 30 10Z" fill="' + color + '"/>';
+        break;
+      case 'thinning':
+        s = '<path d="M14 46 Q13 24 24 18 L30 38 Q20 42 16 50Z" fill="' + color + '"/>'
+          + '<path d="M94 46 Q95 24 84 18 L78 38 Q88 42 92 50Z" fill="' + color + '"/>'
+          + '<path d="M24 18 Q54 6 84 18 Q80 12 54 11 Q28 12 24 18Z" fill="' + color + '"/>';
+        break;
+      case 'tousled':
+        s = '<path d="M14 40 Q10 20 20 10 Q18 20 24 24 Q26 8 38 6 Q34 16 38 22 Q46 4 58 6 Q52 14 56 20 Q68 4 82 12 Q74 16 76 24 Q90 14 96 30 Q86 24 88 34 Q92 26 96 40 Q80 16 54 16 Q28 16 14 40Z" fill="' + color + '"/>';
+        break;
+      case 'neatside':
+        s = '<path d="M13 40 Q13 10 48 6 Q56 12 50 20 Q70 8 92 20 Q98 26 93 38 Q88 18 58 15 Q34 13 22 26 Q14 32 13 40Z" fill="' + color + '"/>';
+        break;
+      case 'ponytail':
+        s = '<path d="M16 40 Q16 12 54 8 Q92 12 92 40 Q86 20 54 18 Q22 20 16 40Z" fill="' + color + '"/>'
+          + '<ellipse cx="93" cy="48" rx="9" ry="17" fill="' + color + '"/>';
+        break;
+    }
+    return '<g stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round">' + s + '</g>';
+  }
+  function characterSVG(id){
+    var c = CHAR[id];
+    var props = c.props || [];
+    var dazed = id === 'chatur';
+    var skinShadow = shade(c.skin, -38);
+    var uniShadow = shade(c.uniform, -28);
+    var gradId = 'shade-' + id;
+
+    var svg = '<svg viewBox="0 0 108 150" xmlns="http://www.w3.org/2000/svg">';
+    svg += '<defs><linearGradient id="' + gradId + '" x1="0" y1="0" x2="1" y2="0">'
+         + '<stop offset="55%" stop-color="' + skinShadow + '" stop-opacity="0"/>'
+         + '<stop offset="100%" stop-color="' + skinShadow + '" stop-opacity="0.6"/>'
+         + '</linearGradient></defs>';
+
+    var shoulderW = props.indexOf('broad') !== -1 ? 62 : 46;
+    svg += '<ellipse cx="54" cy="140" rx="' + shoulderW + '" ry="26" fill="' + c.uniform + '" stroke="' + INK + '" stroke-width="3"/>';
+    svg += '<path d="M54 116 L' + (54 + shoulderW) + ' 140 A' + shoulderW + ' 26 0 0 1 54 166 Z" fill="' + uniShadow + '" opacity="0.55"/>';
+
+    if(props.indexOf('vest') !== -1){
+      svg += '<path d="M30 112 L54 128 L78 112 L78 150 L30 150 Z" fill="' + c.uniform + '" stroke="' + INK + '" stroke-width="2.5"/>';
+      svg += '<path d="M40 114 L54 124 L68 114 L68 150 L40 150 Z" fill="#e8e2d0" opacity="0.9"/>';
+    }
+    if(props.indexOf('tie') !== -1){
+      svg += '<polygon points="50,110 58,110 62,150 54,146 46,150" fill="#7a2020" stroke="' + INK + '" stroke-width="1.5"/>';
+    }
+    if(props.indexOf('broad') !== -1){
+      svg += '<rect x="4" y="120" width="22" height="28" rx="8" fill="' + c.uniform + '" stroke="' + INK + '" stroke-width="2.5"/>';
+      svg += '<rect x="82" y="120" width="22" height="28" rx="8" fill="' + c.uniform + '" stroke="' + INK + '" stroke-width="2.5"/>';
+    }
+
+    var neckW = props.indexOf('broad') !== -1 ? 30 : 24;
+    svg += '<rect x="' + (54 - neckW/2) + '" y="88" width="' + neckW + '" height="26" rx="8" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="2.5"/>';
+    svg += jawShape(c.jaw, c.skin);
+    svg += '<circle cx="54" cy="52" r="36" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="3.5"/>';
+    svg += '<circle cx="54" cy="52" r="36" fill="url(#' + gradId + ')"/>';
+
+    if(dazed){
+      svg += '<circle cx="42" cy="58" r="7" fill="#fff" stroke="' + INK + '" stroke-width="2"/>'
+        + '<path d="M39 58 a3 3 0 1 1 6 0 a3 3 0 1 1 -6 0" fill="none" stroke="' + INK + '" stroke-width="1.2"/>'
+        + '<circle cx="42" cy="58" r="1.4" fill="' + INK + '"/>'
+        + '<circle cx="66" cy="58" r="7" fill="#fff" stroke="' + INK + '" stroke-width="2"/>'
+        + '<path d="M63 58 a3 3 0 1 1 6 0 a3 3 0 1 1 -6 0" fill="none" stroke="' + INK + '" stroke-width="1.2"/>'
+        + '<circle cx="66" cy="58" r="1.4" fill="' + INK + '"/>';
+    } else {
+      svg += '<ellipse cx="42" cy="58" rx="6" ry="7" fill="#fff" stroke="' + INK + '" stroke-width="2"/>'
+        + '<circle cx="43" cy="59" r="2.8" fill="' + INK + '"/>'
+        + '<ellipse cx="66" cy="58" rx="6" ry="7" fill="#fff" stroke="' + INK + '" stroke-width="2"/>'
+        + '<circle cx="65" cy="59" r="2.8" fill="' + INK + '"/>';
+    }
+    svg += '<path d="M40 62 Q54 66 68 62" fill="none" stroke="' + skinShadow + '" stroke-width="1.6" opacity="0.7"/>';
+
+    var browColor = c.hairColor;
+    svg += '<path d="M26 30 Q54 17 82 30 L80 37 Q54 25 28 37Z" fill="' + browColor + '" stroke="' + INK + '" stroke-width="1.5" stroke-linejoin="round"/>';
+
+    if(dazed){
+      svg += '<path d="M36 74 Q54 68 72 74" fill="none" stroke="' + INK + '" stroke-width="2.5" stroke-linecap="round"/>';
+    } else {
+      svg += '<path d="M42 76 Q54 84 66 76" fill="none" stroke="' + INK + '" stroke-width="2.5" stroke-linecap="round"/>';
+      if(props.indexOf('mustache') !== -1){
+        svg += '<path d="M30 62 Q54 70 78 62 Q54 66 30 62Z" fill="' + browColor + '" stroke="' + INK + '" stroke-width="1"/>';
+      }
+    }
+
+    svg += hairShape(c.hair, c.hairColor);
+
+    if(props.indexOf('glasses') !== -1){
+      var isRect = props.indexOf('vest') !== -1;
+      if(isRect){
+        svg += '<rect x="30.5" y="49" width="23" height="19" rx="3" fill="rgba(232,228,220,0.1)" stroke="' + INK + '" stroke-width="2.6"/>';
+        svg += '<rect x="54.5" y="49" width="23" height="19" rx="3" fill="rgba(232,228,220,0.1)" stroke="' + INK + '" stroke-width="2.6"/>';
+        svg += '<line x1="53.5" y1="57" x2="54.5" y2="57" stroke="' + INK + '" stroke-width="2.6"/>';
+      } else {
+        svg += '<circle cx="42" cy="58" r="11" fill="rgba(232,228,220,0.08)" stroke="' + INK + '" stroke-width="2"/>';
+        svg += '<circle cx="66" cy="58" r="11" fill="rgba(232,228,220,0.08)" stroke="' + INK + '" stroke-width="2"/>';
+        svg += '<line x1="53.5" y1="58" x2="54.5" y2="58" stroke="' + INK + '" stroke-width="2"/>';
+      }
+      svg += '<line x1="15" y1="55" x2="30.5" y2="57" stroke="' + INK + '" stroke-width="2"/>';
+      svg += '<line x1="93" y1="55" x2="77.5" y2="57" stroke="' + INK + '" stroke-width="2"/>';
+    }
+    if(props.indexOf('notepad') !== -1){
+      svg += '<rect x="86" y="112" width="20" height="26" rx="2" fill="#e8e2d0" stroke="' + INK + '" stroke-width="2" transform="rotate(14 96 125)"/>';
+    }
+    if(props.indexOf('bandage') !== -1){
+      svg += '<rect x="24" y="22" width="52" height="11" fill="#e8e2d0" stroke="' + INK + '" stroke-width="1.5" transform="rotate(-6 54 28)"/>';
+      svg += '<line x1="30" y1="25" x2="70" y2="19" stroke="#c93a3a" stroke-width="1.4" opacity="0.7"/>';
+    }
+    if(props.indexOf('apron') !== -1){
+      svg += '<path d="M32 116 L76 116 L72 150 L36 150 Z" fill="#8a6a3a" stroke="' + INK + '" stroke-width="2.5"/>';
+      svg += '<line x1="40" y1="116" x2="34" y2="106" stroke="#8a6a3a" stroke-width="4" stroke-linecap="round"/>';
+      svg += '<line x1="68" y1="116" x2="74" y2="106" stroke="#8a6a3a" stroke-width="4" stroke-linecap="round"/>';
+    }
+    svg += '</svg>';
+    return svg;
+  }
+
+var scenes = [
+    {
+      id:1, slug:'CASE FILE NO. 0208', sceneLabel:'SCENE 01/10',
+      location:'CID BUREAU', time:'VALENTINE\u2019S DAY \u00B7 AFTERNOON',
+      bg:'bureau',
+      figures:[
+        {id:'pankaj', x:15, y:68, w:78},
+        {id:'freddy', x:33, y:62, w:82},
+        {id:'abhijeet', x:52, y:70, w:86},
+        {id:'acp', x:72, y:58, w:92, enterAt:3},
+        {id:'daya', x:90, y:72, w:80}
+      ],
+      beats:[
+        {type:'dialogue', who:'pankaj', line:'Sir, aaj Valentine\u2019s Day hai\u2026 aur Abhijeet sir subah se teen baar apna deodorant spray kar chuke hain.'},
+        {type:'dialogue', who:'freddy', line:'Ek baar toh maine dekha, sir apne hi reflection ko "Good morning, Dr. Tarika" bol rahe the.'},
+        {type:'dialogue', who:'abhijeet', line:'Freddy, tumhari toh main\u2014'},
+        {type:'dialogue', who:'acp', line:'Yeh khamoshi\u2026 yeh ghabraahat\u2026 Kuch toh gadbad hai.'},
+        {type:'dialogue', who:'daya', line:'Kuch nahi sir, hum bas\u2014'},
+        {type:'hotspot', id:'phone', prompt:'Tap the phone to answer', left:'50%', top:'40%', icon:'phone'},
+        {type:'dialogue', who:'acp', line:'ACP Pradyuman speaking\u2026 Kya?! Hit-and-run?\u2026 Hum abhi pahunch rahe hain.'}
+      ]
+    },
+    {
+      id:2, slug:'CASE FILE NO. 0208', sceneLabel:'SCENE 02/10',
+      location:'THE DIVIDER', time:'AFTERNOON',
+      bg:'divider',
+      props:[
+        {key:'bouquet', x:66, y:80, w:52, rotate:-18}
+      ],
+      figures:[
+        {id:'chatur', x:40, y:82, w:150, lying:true},
+        {id:'abhijeet', x:16, y:40, w:70},
+        {id:'daya', x:50, y:32, w:74},
+        {id:'acp', x:82, y:38, w:76}
+      ],
+      beats:[
+        {type:'dialogue', who:'chatur', line:'Main\u2026 main kidhar hoon\u2026 mujhe kuch yaad nahi aa rahi hai\u2026'},
+        {type:'dialogue', who:'abhijeet', line:'Naam kya hai aapka?'},
+        {type:'dialogue', who:'chatur', line:'Pata\u2026 nahi\u2026'},
+        {type:'hotspot', id:'wallet', prompt:'Tap the wallet', left:'28%', top:'62%', icon:'wallet'},
+        {type:'dialogue', who:'daya', line:'Sir, iska naam Chatur Ramalingam hai. Shayad bhoolne ki beemari ho gayi hai isse \u2014 sar pe zoron ki chot lagne par.'},
+        {type:'puzzle', id:'note', title:'Torn note \u2014 reconstruct it', desc:'The note is torn into rain-smudged fragments. Tap the pieces in order to reassemble it.',
+          fragments:['Smriti, after','meeting you','everyday of my life','has become more special.','Will you be','my Valentine?','\u2014 Chatur'],
+          order:[0,1,2,3,4,5,6]},
+        {type:'dialogue', who:'acp', line:'Yeh Smriti kaun hai? Aur woh yahaan kyun nahi hai?'}
+      ]
+    },
+    {
+      id:3, slug:'CASE FILE NO. 0208', sceneLabel:'SCENE 03/10',
+      location:'CID BUREAU', time:'AFTERNOON',
+      bg:'bureau',
+      figures:[
+        {id:'pankaj', x:12, y:78, w:60},
+        {id:'daya', x:30, y:70, w:70},
+        {id:'freddy', x:52, y:66, w:78},
+        {id:'acp', x:75, y:56, w:88},
+        {id:'abhijeet', x:93, y:76, w:60}
+      ],
+      beats:[
+        {type:'dialogue', who:'acp', line:'Yeh bouquet\u2026 yeh humein bataayega sab kuch. Pata karo yeh kis dukaan se khareeda gaya hai. Zaroorat pade toh is shehar ke har phoolwale se poochtaach karo!'},
+        {type:'dialogue', who:'freddy', line:'Sir, is shehar mein\u2026 teen sau se zyada phoolwale hain.'},
+        {type:'dialogue', who:'acp', line:'Toh teen sau ek baar poochtaach karo, Freddy.'}
+      ]
+    },
+    {
+      id:4, slug:'CASE FILE NO. 0208', sceneLabel:'SCENE 04/10',
+      location:'CITY STREETS', time:'AFTERNOON',
+      bg:'street',
+      figures:[
+        {id:'pankaj', x:10, y:66, w:64},
+        {id:'florist_a', x:24, y:72, w:62},
+        {id:'daya', x:44, y:56, w:74, enterAt:2},
+        {id:'florist_b', x:58, y:64, w:62, enterAt:2},
+        {id:'freddy', x:76, y:58, w:70, enterAt:4},
+        {id:'florist_c', x:90, y:66, w:62, enterAt:4}
+      ],
+      beats:[
+        {type:'dialogue', who:'pankaj', line:'Yeh ribbon dekha hai kabhi?'},
+        {type:'dialogue', who:'florist_a', line:'Nahi sahab.'},
+        {type:'dialogue', who:'daya', line:'Achhi tarah se dekho.'},
+        {type:'dialogue', who:'florist_b', line:'Sahab main\u2026 main sirf gulaab bechta hoon!'},
+        {type:'dialogue', who:'freddy', line:'Is style ka ribbon?'},
+        {type:'dialogue', who:'florist_c', line:'Arre\u2026 yeh toh\u2026 yeh toh sirf ek hi dukaandaar banata hai apne yahaan \u2014 Ramesh Bouquet Corner, station road pe.'},
+        {type:'hotspot', id:'ribbon', prompt:'Tap the ribbon clue', left:'50%', top:'42%', icon:'ribbon'}
+      ]
+    },
+    {
+      id:5, slug:'CASE FILE NO. 0208', sceneLabel:'SCENE 05/10',
+      location:'THE BOUQUET SHOP', time:'AFTERNOON',
+      bg:'shop',
+      figures:[
+        {id:'ramesh', x:22, y:64, w:82},
+        {id:'daya', x:48, y:58, w:80},
+        {id:'abhijeet', x:70, y:64, w:72},
+        {id:'acp', x:90, y:54, w:82}
+      ],
+      beats:[
+        {type:'dialogue', who:'daya', line:'Hum log CID se hai.'},
+        {type:'hotspot', id:'ramesh-bolt', prompt:'Tap to stop him before he bolts', left:'22%', top:'56%', icon:'catch', animate:'boltCatch', targetId:'ramesh', catcherId:'daya'},
+        {type:'dialogue', who:'ramesh', line:'Maine kuch nahi kiya sahab!'},
+        {type:'dialogue', who:'abhijeet', line:'Toh bhaage kyun?'},
+        {type:'dialogue', who:'ramesh', line:'Kyunki\u2026 maine us ladke se teen sau rupaye zyada le liye the bouquet ke. Mujhe laga aap isliye aaye ho.'},
+        {type:'dialogue', who:'acp', line:'Humein uss kahani mein koi dilchaspi nahi hai. Bas itna bta do \u2014 woh yahaan se kab nikla?'},
+        {type:'dialogue', who:'ramesh', line:'Sahab, woh yahaan se do ghante pehle nikla tha.'},
+        {type:'dialogue', who:'daya', line:'Lekin yahaan se accident wali jagah tak sirf ek ghanta lagta hai.'},
+        {type:'dialogue', who:'acp', line:'Ek ghanta\u2026 woh kahaan gaya us ek ghante mein?'},
+        {type:'puzzle', kind:'choice', id:'missinghour',
+          title:'Where did the missing hour go?',
+          desc:'Piece together the evidence to figure out where Chatur was before the accident.',
+          clues:[
+            'Shop to accident spot = 1 hr travel.',
+            'Ramesh confirms Chatur left at 12:00 PM. Accident occurred at 2:00 PM.',
+            'A caf\u00e9 receipt (found in Chatur\u2019s pocket) time-stamped 1:45 PM, for "1 coffee, untouched."',
+            'A bus ticket, stamped 1:50 PM, to the accident spot.',
+            'A barista recalls Chatur arguing with someone named Rancho at the caf\u00e9, storming out around 1:50 PM. Caf\u00e9 was 5 minutes (walking) from the accident spot.'
+          ],
+          options:[
+            'He went home to change before heading out.',
+            'He stopped at a caf\u00e9 near the accident spot and argued with someone.',
+            'He waited at a bus stop the whole time.',
+            'He returned to the shop to complain again.'
+          ],
+          correctIndex:1},
+        {type:'dialogue', who:'acp', line:'Kuch toh gadbad hai\u2026 aur uss gadbad ka naam hai "Rancho."'},
+        {type:'dialogue', who:'ramesh', line:'Sahab, ek baat aur \u2014 jaate jaate woh kisi se phone pe bahes kar raha tha.'}
+      ]
+    },
+    {
+      id:6, slug:'CASE FILE NO. 0208', sceneLabel:'SCENE 06/10',
+      location:'THE DIVIDER', time:'AFTERNOON \u00B7 2 HOURS LATER',
+      bg:'divider',
+      figures:[
+        {id:'student_girl', x:20, y:60, w:74},
+        {id:'student_boy', x:44, y:64, w:76},
+        {id:'abhijeet', x:70, y:44, w:72},
+        {id:'daya', x:90, y:40, w:76}
+      ],
+      beats:[
+        {type:'dialogue', who:'abhijeet', line:'Aap dono yahaan kab se baithe hain?'},
+        {type:'dialogue', who:'student_girl', line:'Do ghante se. Ice cream khatam hone ka wait kar rahe hain.'},
+        {type:'dialogue', who:'daya', line:'Do ghante se sirf ek ice cream khaa rahe ho?'},
+        {type:'dialogue', who:'student_girl', line:'Pehli ice cream thodi hai.'},
+        {type:'dialogue', who:'abhijeet', line:'Kuch dekha tha yahaan? Ek aadmi divider ke paas gira tha.'},
+        {type:'dialogue', who:'student_boy', line:'Dekha kya sir, humare paas toh front-row seat thi. Ek gap tha divider mein, seedha wahin se cross kar sakta tha. Lekin usne\u2026 ucha-kood karne ki koshish ki aur gir pada.'},
+        {type:'dialogue', who:'student_girl', line:'Hum dono itna haase, sir, poochiye mat\u2026'},
+        {type:'dialogue', who:'abhijeet', line:'Tum logo ko sharam nahi aa rahi? Kisi aur ke bure kismat par hass rahe ho?'},
+        {type:'dialogue', who:'student_boy', line:'Sorry sir. Lekin aap bhi dekhte toh zaroor hasste. Guarantee hai.'},
+        {type:'puzzle', kind:'plate', id:'plate',
+          title:'Reconstruct the number plate',
+          desc:'The students only half-remember the car. Piece together what they recall.',
+          clues:[
+            'The plate started with MH-12.',
+            'The last two digits summed to 7.',
+            'The guy says it "looked like a mirror" \u2014 a palindrome-style pairing.'
+          ],
+          digits:[1,2,3,4,5,6],
+          correctDigits:[2,5],
+          icons:[
+            {key:'cricket', label:'Cricket bat crossed with a flame'},
+            {key:'music', label:'A music note'},
+            {key:'paw', label:'A paw print'}
+          ],
+          correctIcon:'cricket'},
+        {type:'dialogue', who:'abhijeet', line:'MH-12 AB-2552\u2026 likh lo. Yehi gaadi thi.'}
+      ]
+    },
+    {
+      id:7, slug:'CASE FILE NO. 0208', sceneLabel:'SCENE 07/10',
+      location:'FORENSIC LAB', time:'EVENING',
+      bg:'lab',
+      figures:[
+        {id:'salunkhe', x:32, y:56, w:90},
+        {id:'acp', x:72, y:52, w:80}
+      ],
+      beats:[
+        {type:'dialogue', who:'salunkhe', line:'Pradyuman\u2026 yeh bouquet\u2026 isme ek zeher tha.'},
+        {type:'dialogue', who:'acp', line:'Zeher?! Kaisa zeher, Salunkhe?'},
+        {type:'dialogue', who:'salunkhe', line:'Iska poora naam abhi confirm nahi hua\u2026 lekin yeh Amazon ke jungle ke ek aise paudhe se milta hai jiski photo sirf teen scientists ne kheenchi hai, aur teenon abhi tak chakkar kha rahe hain.'},
+        {type:'hotspot', id:'testtube', prompt:'Tap the test tube', left:'32%', top:'70%', icon:'testtube'},
+        {type:'dialogue', who:'salunkhe', line:'Iski khaasiyat yeh hai \u2014 saans lete hi insaan disoriented ho jaata hai, balance khona shuru kar deta hai. Aur maine yeh bhi calculate kar liya hai ki yeh bouquet mein sirf 30 minute pehle milaya gaya tha.'},
+        {type:'puzzle', kind:'choice', id:'poison',
+          title:'Match the poison to the symptoms',
+          desc:'Salunkhe has narrowed it down. Pick the toxin that fits the evidence.',
+          clues:[
+            'Symptoms: sudden disorientation, loss of balance.',
+            'No external injury on the body.',
+            'Onset occurred within the hour before the accident.'
+          ],
+          options:[
+            'Somniferum Amazonicus \u2014 causes deep sleep, not dizziness.',
+            'Pyrodendron Rubellus \u2014 causes a burning sensation and visible rash.',
+            'Vertiginodendron Amazonicus \u2014 causes disorientation and loss of balance, no visible marks.'
+          ],
+          correctIndex:2},
+        {type:'dialogue', who:'acp', line:'Toh iska matlab\u2026 zeher usko dukaan se nikalne ke baad diya gaya. Kisi ne jaan-boojhkar uska Valentine barbaad karna chaaha.'},
+        {type:'dialogue', who:'salunkhe', line:'Aur Pradyuman\u2026 jo bhi yeh paudha jaanta hai, woh koi aam aadmi nahi ho sakta.'}
+      ]
+    },
+    {
+      id:8, slug:'CASE FILE NO. 0208', sceneLabel:'SCENE 08/10',
+      location:'CID BUREAU', time:'EVENING',
+      bg:'bureau',
+      figures:[
+        {id:'pankaj', x:12, y:78, w:60},
+        {id:'daya', x:30, y:70, w:70},
+        {id:'freddy', x:52, y:66, w:78},
+        {id:'acp', x:75, y:56, w:88},
+        {id:'abhijeet', x:93, y:76, w:60}
+      ],
+      beats:[
+        {type:'dialogue', who:'acp', line:'Sabhi travel booking aggregators se sampark karo. Pata karo \u2014 pichle kuch hafton mein kitne log Amazon ke jungle gaye hain.'},
+        {type:'puzzle', kind:'choice', id:'elimination',
+          title:'Who went to the Amazon?',
+          desc:'Cross-reference the travel records against the ACP\u2019s criteria.',
+          clues:[
+            'Dr. Patil \u2014 Amazon rainforest, 8 months ago. Research scholar, on assignment.',
+            'Mr. Iyer \u2014 Amazon rainforest, 2 weeks ago. Wonder Woman pilgrimage.',
+            'Ranchoddas Chanchad \u2014 Amazon rainforest, 3 weeks ago. Solo trip, no permits filed, returned early.',
+            'ACP: "Humein woh chahiye jo akela gaya ho, kisi official kaam ke bina."',
+            'ACP: "Aur jo haal hi mein wapas aaya ho \u2014 theek accident se pehle."'
+          ],
+          options:['Dr. Patil', 'Mr. Iyer', 'Ranchoddas Chanchad'],
+          correctIndex:2},
+        {type:'dialogue', who:'freddy', line:'Sir, sirf ek naam match karta hai \u2014 Ranchoddas Chanchad.'},
+        {type:'dialogue', who:'acp', line:'Chalo. Iss Ranchoddas se milne ka waqt aa gaya hai.'}
+      ]
+    },
+    {
+      id:9, slug:'CASE FILE NO. 0208', sceneLabel:'SCENE 09/10',
+      location:'RANCHO\u2019S HOUSE', time:'NIGHT',
+      bg:'house',
+      figures:[
+        {id:'rancho', x:28, y:64, w:86, enterAt:2},
+        {id:'farhan', x:18, y:48, w:60, enterAt:4},
+        {id:'acp', x:58, y:46, w:76},
+        {id:'daya', x:78, y:56, w:80},
+        {id:'abhijeet', x:94, y:60, w:66}
+      ],
+      beats:[
+        {type:'dialogue', who:'daya', line:'Sir, yehi gaadi hai \u2014 number plate match ho raha hai.'},
+        {type:'hotspot', id:'door', prompt:'Tap to have Daya break the door', left:'50%', top:'55%', icon:'catch', animate:'shake'},
+        {type:'dialogue', who:'daya', line:'CID!'},
+        {type:'hotspot', id:'lookaround', prompt:'Tap to look around the room', left:'20%', top:'42%', icon:'search'},
+        {type:'dialogue', who:'abhijeet', line:'Yeh dusra aadmi kaun hai?'},
+        {type:'dialogue', who:'rancho', line:'Yeh\u2026 yeh Farhan hai\u2026'},
+        {type:'dialogue', who:'acp', line:'Tum dono jaante the Chatur ko. Aur tum dono ne uska Valentine barbaad karne ki poori koshish ki.'},
+        {type:'hotspot', id:'slap', prompt:'Tap to initiate the slap', left:'24%', top:'56%', icon:'catch', animate:'slap', targetIds:['rancho','farhan'], catcherId:'daya'},
+        {type:'dialogue', who:'daya', line:'Yeh CID hai. Yahaan jhooth nahi chalta.'}
+      ]
+    },
+    {
+      id:10, slug:'CASE FILE NO. 0208', sceneLabel:'SCENE 10/10',
+      location:'CID BUREAU', time:'NIGHT \u00B7 CONFESSION',
+      bg:'bureau',
+      figures:[
+        {id:'rancho', x:28, y:66, w:78},
+        {id:'farhan', x:48, y:70, w:70},
+        {id:'daya', x:68, y:58, w:76},
+        {id:'acp', x:88, y:52, w:86}
+      ],
+      beats:[
+        {type:'dialogue', who:'acp', line:'Bologe ab, ya Daya se ek aur thappad khaoge?'},
+        {type:'dialogue', who:'rancho', line:'Sahab, hum bataate hain \u2014 sab kuch.'},
+        {type:'dialogue', who:'farhan', line:'Maine gaadi chalayi thi. Rancho ne cafe mein rehte waqt bouquet mein zeher milaya tha.'},
+        {type:'dialogue', who:'rancho', line:'Lekin sir, humne yeh humare dost Raju ke liye kiya. Woh us ladki ko\u2026 Smriti ko\u2026 bahut pasand karta tha. Lekin himmat nahi jutaa paaya kabhi usse kehne ki. Aur jab pata chala ki Chatur usse propose karne wala hai\u2026'},
+        {type:'dialogue', who:'farhan', line:'\u2026toh humse raha nahi gaya, sir. Raju hamare liye\u2014'},
+        {type:'letter'},
+        {type:'dialogue', who:'acp', line:'Dosti ke liye itna kuch\u2026 lekin kanoon apna kaam karega. Tum dono ko iss jurm ke liye \u2014 phansi ki saza sunaayi jaati hai.'}
+      ]
+    }
+  ];
+
+  var sceneIdx = 0, beatIdx = 0;
+  var backdropLayer = document.getElementById('backdrop-layer');
+  var hotspotLayer = document.getElementById('hotspot-layer');
+  var castLayer = document.getElementById('cast');
+  var propsLayer = document.getElementById('props-layer');
+  var textzone = document.getElementById('textzone');
+  var advanceHint = document.getElementById('advance-hint');
+  var stage = document.getElementById('stage');
+  var sceneCountEl = document.getElementById('scene-count');
+  var waitingForHotspot = false;
+  var waitingForPuzzle = false;
+  var waitingForLetter = false;
+
+  function propSVG(key){
+    if(key === 'bouquet'){
+      return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">'
+        + '<path d="M38 58 L50 98 L62 58 Z" fill="#e8e2d0" stroke="#100c08" stroke-width="3"/>'
+        + '<path d="M38 58 L50 98 L44 58 Z" fill="#d8d0ba" opacity="0.6"/>'
+        + '<line x1="50" y1="70" x2="50" y2="94" stroke="#c93a3a" stroke-width="1.4" opacity="0.7"/>'
+        + '<g stroke="#100c08" stroke-width="2.5" stroke-linejoin="round">'
+        + '<circle cx="34" cy="34" r="13" fill="#c9526a"/>'
+        + '<circle cx="54" cy="24" r="14" fill="#e8a33d"/>'
+        + '<circle cx="72" cy="34" r="12" fill="#c9526a"/>'
+        + '<circle cx="46" cy="44" r="11" fill="#e8e2d0"/>'
+        + '<circle cx="64" cy="46" r="10" fill="#8ab06a"/>'
+        + '</g>'
+        + '<circle cx="34" cy="34" r="4" fill="#7a2030"/>'
+        + '<circle cx="54" cy="24" r="4" fill="#8a5a0a"/>'
+        + '<circle cx="72" cy="34" r="4" fill="#7a2030"/>'
+        + '</svg>';
+    }
+    return '';
+  }
+
+  function renderProps(propsArr){
+    propsLayer.innerHTML = '';
+    if(!propsArr) return;
+    propsArr.forEach(function(p){
+      var el = document.createElement('div');
+      el.style.cssText = 'position:absolute;left:' + p.x + '%;top:' + p.y + '%;width:' + p.w + 'px;transform:translate(-50%,-50%) rotate(' + (p.rotate || 0) + 'deg);z-index:2;';
+      el.innerHTML = propSVG(p.key);
+      propsLayer.appendChild(el);
+    });
+  }
+
+  function renderFigures(figures, activeId, beatIdx){
+    castLayer.innerHTML = '';
+    figures.forEach(function(f){
+      var revealed = (f.enterAt === undefined) || (beatIdx >= f.enterAt);
+      if(!revealed) return;
+      var justEntered = f.enterAt !== undefined && beatIdx === f.enterAt;
+
+      var slot = document.createElement('div');
+      slot.className = 'figure-slot' + (f.id === activeId ? ' active' : '') + (justEntered ? ' just-entered' : '');
+      slot.style.left = f.x + '%';
+      slot.style.top = f.y + '%';
+      slot.style.width = (f.w || 78) + 'px';
+      slot.dataset.figId = f.id;
+
+      var inner = document.createElement('div');
+      inner.className = 'figure-inner' + (f.id === activeId ? ' active' : '') + (f.lying ? ' lying' : '');
+      inner.innerHTML = characterSVG(f.id);
+      slot.appendChild(inner);
+
+      if(f.lying){
+        var shadow = document.createElement('div');
+        shadow.className = 'figure-shadow';
+        slot.appendChild(shadow);
+      }
+
+      var label = document.createElement('div');
+      label.className = 'figure-name';
+      label.textContent = CHAR[f.id].name;
+      slot.appendChild(label);
+
+      castLayer.appendChild(slot);
+    });
+  }
+
+  function renderBackdrop(bg){
+    backdropLayer.innerHTML = '';
+    var d = document.createElement('div');
+    d.className = 'backdrop bg-' + bg;
+    backdropLayer.appendChild(d);
+    if(bg === 'bureau'){
+      var win = document.createElement('div');
+      win.style.cssText = 'position:absolute;top:8%;right:6%;width:34%;height:38%;overflow:hidden;pointer-events:none;';
+      win.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="width:100%;height:100%;">'
+        + '<rect width="100" height="100" fill="#161b22"/>'
+        + '<circle cx="78" cy="18" r="7" fill="#e8d9a3" opacity="0.55"/>'
+        + '<rect x="4" y="55" width="14" height="45" fill="#0c0f13"/>'
+        + '<rect x="20" y="40" width="12" height="60" fill="#10141a"/>'
+        + '<rect x="34" y="60" width="16" height="40" fill="#0c0f13"/>'
+        + '<rect x="52" y="35" width="10" height="65" fill="#10141a"/>'
+        + '<rect x="64" y="50" width="14" height="50" fill="#0c0f13"/>'
+        + '<rect x="82" y="45" width="12" height="55" fill="#10141a"/>'
+        + '</svg>';
+      backdropLayer.appendChild(win);
+
+      var lamp = document.createElement('div');
+      lamp.style.cssText = 'position:absolute;left:6%;bottom:0;width:10%;height:34%;pointer-events:none;opacity:0.85;';
+      lamp.innerHTML = '<svg viewBox="0 0 40 140" style="width:100%;height:100%;">'
+        + '<rect x="17" y="30" width="6" height="110" fill="#20252c"/>'
+        + '<path d="M6 30 L34 30 L20 6 Z" fill="#e8a33d" opacity="0.85"/>'
+        + '<ellipse cx="20" cy="30" rx="26" ry="10" fill="#e8a33d" opacity="0.18"/>'
+        + '</svg>';
+      backdropLayer.appendChild(lamp);
+    }
+    if(bg === 'divider'){
+      var sky = document.createElement('div');
+      sky.style.cssText = 'position:absolute;left:0;right:0;top:6%;height:24%;pointer-events:none;opacity:0.8;';
+      sky.innerHTML = '<svg viewBox="0 0 400 100" preserveAspectRatio="none" style="width:100%;height:100%;">'
+        + '<rect x="0" y="40" width="30" height="60" fill="#0a0d12"/>'
+        + '<rect x="34" y="20" width="22" height="80" fill="#0d1117"/>'
+        + '<rect x="60" y="50" width="26" height="50" fill="#0a0d12"/>'
+        + '<rect x="120" y="30" width="20" height="70" fill="#0d1117"/>'
+        + '<rect x="300" y="35" width="24" height="65" fill="#0d1117"/>'
+        + '<rect x="330" y="15" width="18" height="85" fill="#0a0d12"/>'
+        + '<rect x="360" y="45" width="26" height="55" fill="#0d1117"/>'
+        + '<circle cx="200" cy="22" r="10" fill="#e8e2d0" opacity="0.5"/>'
+        + '</svg>';
+      backdropLayer.appendChild(sky);
+
+      var pole = document.createElement('div');
+      pole.style.cssText = 'position:absolute;right:10%;top:22%;width:8%;height:36%;pointer-events:none;';
+      pole.innerHTML = '<svg viewBox="0 0 40 140" style="width:100%;height:100%;">'
+        + '<rect x="17" y="10" width="5" height="130" fill="#181c22"/>'
+        + '<path d="M17 10 Q30 4 34 16" fill="none" stroke="#181c22" stroke-width="4"/>'
+        + '<ellipse cx="34" cy="18" rx="16" ry="20" fill="#e8a33d" opacity="0.15"/>'
+        + '<circle cx="34" cy="18" r="4" fill="#e8a33d" opacity="0.7"/>'
+        + '</svg>';
+      backdropLayer.appendChild(pole);
+
+      var s = document.createElement('div');
+      s.className = 'siren';
+      backdropLayer.appendChild(s);
+    }
+    if(bg === 'shop'){
+      var shelf = document.createElement('div');
+      shelf.style.cssText = 'position:absolute;left:4%;top:14%;width:38%;height:50%;pointer-events:none;opacity:0.9;';
+      shelf.innerHTML = '<svg viewBox="0 0 100 120" preserveAspectRatio="none" style="width:100%;height:100%;">'
+        + '<rect x="0" y="0" width="100" height="120" fill="#241a0e"/>'
+        + '<rect x="4" y="10" width="92" height="6" fill="#160f08"/>'
+        + '<rect x="4" y="50" width="92" height="6" fill="#160f08"/>'
+        + '<rect x="4" y="90" width="92" height="6" fill="#160f08"/>'
+        + '<circle cx="18" cy="28" r="7" fill="#c9526a" opacity="0.7"/>'
+        + '<circle cx="36" cy="24" r="6" fill="#e8a33d" opacity="0.6"/>'
+        + '<circle cx="56" cy="30" r="7" fill="#c9526a" opacity="0.65"/>'
+        + '<circle cx="76" cy="26" r="6" fill="#8ab06a" opacity="0.6"/>'
+        + '<circle cx="24" cy="68" r="6" fill="#e8a33d" opacity="0.55"/>'
+        + '<circle cx="50" cy="70" r="7" fill="#c9526a" opacity="0.6"/>'
+        + '<circle cx="72" cy="66" r="6" fill="#8ab06a" opacity="0.55"/>'
+        + '</svg>';
+      backdropLayer.appendChild(shelf);
+
+      var lamp2 = document.createElement('div');
+      lamp2.style.cssText = 'position:absolute;right:8%;top:4%;width:8%;height:22%;pointer-events:none;opacity:0.8;';
+      lamp2.innerHTML = '<svg viewBox="0 0 40 100" style="width:100%;height:100%;">'
+        + '<rect x="17" y="0" width="6" height="30" fill="#20252c"/>'
+        + '<ellipse cx="20" cy="34" rx="22" ry="9" fill="#e8a33d" opacity="0.2"/>'
+        + '<circle cx="20" cy="30" r="6" fill="#e8a33d" opacity="0.75"/>'
+        + '</svg>';
+      backdropLayer.appendChild(lamp2);
+    }
+    if(bg === 'street'){
+      var fronts = document.createElement('div');
+      fronts.style.cssText = 'position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;opacity:0.92;';
+      fronts.innerHTML = '<svg viewBox="0 0 400 100" preserveAspectRatio="none" style="width:100%;height:100%;">'
+        + '<rect x="0" y="30" width="70" height="70" fill="#1c1006"/>'
+        + '<rect x="6" y="40" width="20" height="30" fill="#e8a33d" opacity="0.18"/>'
+        + '<rect x="80" y="20" width="76" height="80" fill="#160f08"/>'
+        + '<rect x="88" y="34" width="24" height="30" fill="#e8a33d" opacity="0.14"/>'
+        + '<rect x="166" y="34" width="68" height="66" fill="#1c1006"/>'
+        + '<rect x="248" y="16" width="80" height="84" fill="#160f08"/>'
+        + '<rect x="256" y="30" width="26" height="30" fill="#e8a33d" opacity="0.16"/>'
+        + '<rect x="336" y="28" width="64" height="72" fill="#1c1006"/>'
+        + '</svg>';
+      backdropLayer.appendChild(fronts);
+    }
+    if(bg === 'lab'){
+      var bench = document.createElement('div');
+      bench.style.cssText = 'position:absolute;left:0;right:0;bottom:0;height:20%;pointer-events:none;opacity:0.95;';
+      bench.innerHTML = '<svg viewBox="0 0 400 60" preserveAspectRatio="none" style="width:100%;height:100%;">'
+        + '<rect x="0" y="0" width="400" height="60" fill="#1a2226"/>'
+        + '<rect x="0" y="0" width="400" height="6" fill="#0e1416"/>'
+        + '</svg>';
+      backdropLayer.appendChild(bench);
+
+      var tubes = document.createElement('div');
+      tubes.style.cssText = 'position:absolute;left:6%;bottom:18%;width:26%;height:34%;pointer-events:none;';
+      tubes.innerHTML = '<svg viewBox="0 0 100 100" style="width:100%;height:100%;">'
+        + '<rect x="10" y="30" width="10" height="60" rx="3" fill="#1a2226" stroke="#3a4a50" stroke-width="1.5"/>'
+        + '<rect x="12" y="50" width="6" height="38" fill="#5ab08a" opacity="0.75"/>'
+        + '<rect x="34" y="18" width="10" height="72" rx="3" fill="#1a2226" stroke="#3a4a50" stroke-width="1.5"/>'
+        + '<rect x="36" y="40" width="6" height="48" fill="#e8a33d" opacity="0.8"/>'
+        + '<rect x="58" y="26" width="10" height="64" rx="3" fill="#1a2226" stroke="#3a4a50" stroke-width="1.5"/>'
+        + '<rect x="60" y="46" width="6" height="42" fill="#c9526a" opacity="0.75"/>'
+        + '<rect x="82" y="34" width="10" height="56" rx="3" fill="#1a2226" stroke="#3a4a50" stroke-width="1.5"/>'
+        + '<rect x="84" y="52" width="6" height="36" fill="#5a8ac9" opacity="0.75"/>'
+        + '</svg>';
+      backdropLayer.appendChild(tubes);
+
+      var lampL = document.createElement('div');
+      lampL.style.cssText = 'position:absolute;right:8%;top:4%;width:8%;height:22%;pointer-events:none;opacity:0.85;';
+      lampL.innerHTML = '<svg viewBox="0 0 40 100" style="width:100%;height:100%;">'
+        + '<rect x="17" y="0" width="6" height="26" fill="#20252c"/>'
+        + '<ellipse cx="20" cy="30" rx="24" ry="10" fill="#8ad0e8" opacity="0.18"/>'
+        + '<circle cx="20" cy="27" r="6" fill="#8ad0e8" opacity="0.7"/>'
+        + '</svg>';
+      backdropLayer.appendChild(lampL);
+    }
+    if(bg === 'house'){
+      var sky2 = document.createElement('div');
+      sky2.style.cssText = 'position:absolute;left:0;right:0;top:4%;height:20%;pointer-events:none;opacity:0.7;';
+      sky2.innerHTML = '<svg viewBox="0 0 400 60" preserveAspectRatio="none" style="width:100%;height:100%;">'
+        + '<circle cx="340" cy="20" r="12" fill="#c9c2a8" opacity="0.6"/>'
+        + '<circle cx="60" cy="14" r="2" fill="#e8e2d0" opacity="0.5"/>'
+        + '<circle cx="120" cy="24" r="1.5" fill="#e8e2d0" opacity="0.4"/>'
+        + '<circle cx="200" cy="10" r="1.5" fill="#e8e2d0" opacity="0.45"/>'
+        + '</svg>';
+      backdropLayer.appendChild(sky2);
+
+      var house = document.createElement('div');
+      house.style.cssText = 'position:absolute;left:8%;top:20%;width:40%;height:44%;pointer-events:none;';
+      house.innerHTML = '<svg viewBox="0 0 100 100" style="width:100%;height:100%;">'
+        + '<rect x="6" y="30" width="88" height="70" fill="#14100a"/>'
+        + '<polygon points="0,30 50,4 100,30" fill="#0e0b07"/>'
+        + '<rect x="20" y="50" width="18" height="18" fill="#e8a33d" opacity="0.35"/>'
+        + '<rect x="62" y="50" width="18" height="18" fill="#e8a33d" opacity="0.2"/>'
+        + '<rect x="42" y="66" width="16" height="34" fill="#0a0704"/>'
+        + '</svg>';
+      backdropLayer.appendChild(house);
+
+      var car = document.createElement('div');
+      car.style.cssText = 'position:absolute;right:6%;bottom:8%;width:36%;height:20%;pointer-events:none;';
+      car.innerHTML = '<svg viewBox="0 0 140 60" style="width:100%;height:100%;">'
+        + '<rect x="6" y="24" width="128" height="24" rx="8" fill="#241d16" stroke="#100c08" stroke-width="2"/>'
+        + '<path d="M30 24 Q42 8 70 8 Q98 8 108 24Z" fill="#241d16" stroke="#100c08" stroke-width="2"/>'
+        + '<rect x="36" y="12" width="30" height="12" fill="#4a5560" opacity="0.5"/>'
+        + '<rect x="72" y="12" width="30" height="12" fill="#4a5560" opacity="0.5"/>'
+        + '<circle cx="30" cy="48" r="8" fill="#0a0704" stroke="#100c08" stroke-width="1.5"/>'
+        + '<circle cx="110" cy="48" r="8" fill="#0a0704" stroke="#100c08" stroke-width="1.5"/>'
+        + '<rect x="36" y="30" width="68" height="12" rx="2" fill="#e8e2d0" stroke="#100c08" stroke-width="1.5"/>'
+        + '<text x="70" y="39" font-family="monospace" font-size="6.5" fill="#100c08" text-anchor="middle">MH-12 AB-2552</text>'
+        + '</svg>';
+      backdropLayer.appendChild(car);
+    }
+  }
+
+  function iconSVG(kind){
+    if(kind === 'phone'){
+      return '<svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>';
+    }
+    if(kind === 'wallet'){
+      return '<svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 012-2h13a1 1 0 010 2H5a.5.5 0 000 1h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V6zm14 6.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>';
+    }
+    if(kind === 'ribbon'){
+      return '<svg viewBox="0 0 24 24"><path d="M12 2c1.5 2 3 3.5 3 5.5a3 3 0 01-6 0C9 5.5 10.5 4 12 2zM7 20l3.5-6L7 12l2-3 3 5 3-5 2 3-3.5 2L17 20l-2-1-3-5-3 5-2 1z"/></svg>';
+    }
+    if(kind === 'catch'){
+      return '<svg viewBox="0 0 24 24"><path d="M9 2a1 1 0 00-1 1v9.5l-1.6-1.6a1.4 1.4 0 00-2 2L8 16.5V19a3 3 0 003 3h4a3 3 0 003-3v-6a2 2 0 00-2-2h-1V7a1 1 0 00-2 0v7h-1V4a1 1 0 00-1-1 1 1 0 00-1 1v10h-1V3a1 1 0 00-1-1z"/></svg>';
+    }
+    if(kind === 'testtube'){
+      return '<svg viewBox="0 0 24 24"><path d="M9 2v11.5a3.5 3.5 0 007 0V2h-7zm1 2h5v3h-5V4zm0 5h5v4.5a2.5 2.5 0 01-5 0V9z"/></svg>';
+    }
+    if(kind === 'search'){
+      return '<svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 105.3 11.6l4.55 4.55 1.4-1.4-4.55-4.55A7 7 0 0010 3zm0 2a5 5 0 110 10 5 5 0 010-10z"/></svg>';
+    }
+    return '';
+  }
+
+  function renderHotspot(beat){
+    hotspotLayer.innerHTML = '';
+    var h = document.createElement('div');
+    h.className = 'hotspot';
+    h.style.left = beat.left; h.style.top = beat.top;
+    h.style.transform = 'translate(-50%,-50%)';
+    h.innerHTML = iconSVG(beat.icon);
+    h.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      hotspotLayer.innerHTML = '';
+      lbl.remove();
+      waitingForHotspot = false;
+
+      if(beat.animate === 'boltCatch'){
+        var targetSlot = castLayer.querySelector('.figure-slot[data-fig-id="' + beat.targetId + '"]');
+        var catcherSlot = beat.catcherId ? castLayer.querySelector('.figure-slot[data-fig-id="' + beat.catcherId + '"]') : null;
+        if(targetSlot){ targetSlot.classList.add('bolt-catch'); }
+        if(catcherSlot){ catcherSlot.classList.add('lunge'); }
+        setTimeout(function(){
+          advanceHint.style.display = 'flex';
+          beatIdx++;
+          renderBeat();
+        }, 650);
+      } else if(beat.animate === 'shake'){
+        stage.classList.add('screen-shake');
+        setTimeout(function(){ stage.classList.remove('screen-shake'); }, 500);
+        setTimeout(function(){
+          advanceHint.style.display = 'flex';
+          beatIdx++;
+          renderBeat();
+        }, 500);
+      } else if(beat.animate === 'slap'){
+        (beat.targetIds || []).forEach(function(tid){
+          var slot = castLayer.querySelector('.figure-slot[data-fig-id="' + tid + '"]');
+          if(slot){ slot.classList.add('slap-hit'); }
+        });
+        var slapCatcher = beat.catcherId ? castLayer.querySelector('.figure-slot[data-fig-id="' + beat.catcherId + '"]') : null;
+        if(slapCatcher){ slapCatcher.classList.add('lunge'); }
+        stage.classList.add('screen-shake');
+        setTimeout(function(){ stage.classList.remove('screen-shake'); }, 500);
+        setTimeout(function(){
+          advanceHint.style.display = 'flex';
+          beatIdx++;
+          renderBeat();
+        }, 700);
+      } else {
+        advanceHint.style.display = 'flex';
+        beatIdx++;
+        renderBeat();
+      }
+    });
+    hotspotLayer.appendChild(h);
+
+    var lbl = document.createElement('div');
+    lbl.className = 'hotspot-label';
+    lbl.textContent = beat.prompt;
+    lbl.style.left = beat.left;
+    lbl.style.top = 'calc(' + beat.top + ' + 34px)';
+    lbl.style.transform = 'translate(-50%,0)';
+    hotspotLayer.appendChild(lbl);
+  }
+
+  function positionBubbleNear(bubble, activeId){
+    var stageRect = stage.getBoundingClientRect();
+    var activeSlot = activeId ? castLayer.querySelector('.figure-slot[data-fig-id="' + activeId + '"]') : null;
+
+    var estW = Math.min(300, stageRect.width * 0.8);
+    bubble.style.width = estW + 'px';
+
+    var anchorX, anchorTop, anchorBottom;
+    if(activeSlot){
+      var slotRect = activeSlot.getBoundingClientRect();
+      anchorX = slotRect.left + slotRect.width / 2 - stageRect.left;
+      anchorTop = slotRect.top - stageRect.top;
+      anchorBottom = slotRect.bottom - stageRect.top;
+    } else {
+      anchorX = stageRect.width / 2;
+      anchorTop = stageRect.height * 0.42;
+      anchorBottom = stageRect.height * 0.58;
+    }
+
+    var placeBelow = anchorTop < stageRect.height * 0.5;
+    var left = Math.max(10, Math.min(stageRect.width - estW - 10, anchorX - estW / 2));
+
+    bubble.classList.remove('bubble-above', 'bubble-below');
+    if(placeBelow){
+      bubble.classList.add('bubble-below');
+      bubble.style.top = (anchorBottom + 16) + 'px';
+      bubble.style.bottom = 'auto';
+    } else {
+      bubble.classList.add('bubble-above');
+      bubble.style.bottom = (stageRect.height - anchorTop + 16) + 'px';
+      bubble.style.top = 'auto';
+    }
+    bubble.style.left = left + 'px';
+
+    var bubbleRect = bubble.getBoundingClientRect();
+    if(bubbleRect.top < stageRect.top + 6 && placeBelow === false){
+      bubble.style.bottom = (stageRect.height - anchorTop - (stageRect.top + 6 - bubbleRect.top) - (bubbleRect.height) ) + 'px';
+    }
+    var tailPx = anchorX - left;
+    tailPx = Math.max(18, Math.min(estW - 18, tailPx));
+    bubble.style.setProperty('--tail-left', Math.round(tailPx) + 'px');
+  }
+
+  function renderBeat(){
+    var scene = scenes[sceneIdx];
+    if(beatIdx >= scene.beats.length){
+      if(sceneIdx < scenes.length - 1){
+        sceneIdx++; beatIdx = 0;
+        loadScene();
+      } else {
+        document.getElementById('eop').classList.add('show');
+      }
+      return;
+    }
+    var beat = scene.beats[beatIdx];
+
+    if(beat.type === 'narration'){
+      renderFigures(scene.figures, null, beatIdx);
+      textzone.innerHTML = '<div class="narration" id="active-bubble">' + beat.text + '</div>';
+      positionBubbleNear(document.getElementById('active-bubble'), null);
+      advanceHint.style.display = 'flex';
+    } else if(beat.type === 'dialogue'){
+      renderFigures(scene.figures, beat.who, beatIdx);
+      var html = '<div class="bubble" id="active-bubble"><span class="speaker">' + CHAR[beat.who].name + '</span>'
+        + '<span class="line">' + beat.line + '</span></div>';
+      textzone.innerHTML = html;
+      advanceHint.style.display = 'flex';
+      positionBubbleNear(document.getElementById('active-bubble'), beat.who);
+    } else if(beat.type === 'hotspot'){
+      textzone.innerHTML = '';
+      renderFigures(scene.figures, null, beatIdx);
+      advanceHint.style.display = 'none';
+      waitingForHotspot = true;
+      renderHotspot(beat);
+    } else if(beat.type === 'puzzle'){
+      advanceHint.style.display = 'none';
+      waitingForPuzzle = true;
+      openPuzzle(beat);
+    } else if(beat.type === 'letter'){
+      renderFigures(scene.figures, null, beatIdx);
+      textzone.innerHTML = '';
+      advanceHint.style.display = 'none';
+      waitingForLetter = true;
+      document.getElementById('letter-cta-wrap').classList.add('show');
+    }
+  }
+
+  function loadScene(){
+    var scene = scenes[sceneIdx];
+    sceneCountEl.textContent = scene.sceneLabel;
+    document.getElementById('scene-meta').textContent = scene.location + '  \u00B7  ' + scene.time;
+    renderBackdrop(scene.bg);
+    renderProps(scene.props);
+    renderBeat();
+  }
+
+  stage.addEventListener('click', function(){
+    if(waitingForHotspot || waitingForPuzzle || waitingForLetter) return;
+    beatIdx++;
+    renderBeat();
+  });
+
+  /* ---------- Puzzle logic ---------- */
+  var puzzleOverlay = document.getElementById('puzzle-overlay');
+  var puzzleTitle = document.getElementById('puzzle-title');
+  var puzzleDesc = document.getElementById('puzzle-desc');
+  var puzzleBody = document.getElementById('puzzle-body');
+  var puzzleError = document.getElementById('puzzle-error');
+  var puzzleSubmit = document.getElementById('puzzle-submit');
+  var puzzleClose = document.getElementById('puzzle-close');
+  var solvedStamp = document.getElementById('puzzle-solved-stamp');
+  var currentPuzzleBeat = null;
+  var assembledIndices = [];
+  var poolOrder = [];
+  var selectedChoice = null;
+  var selectedDigits = [];
+  var selectedIcon = null;
+
+  function shuffledDifferentFrom(correctOrder){
+    var arr = correctOrder.slice();
+    var attempts = 0;
+    do{
+      for(var i = arr.length - 1; i > 0; i--){
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+      attempts++;
+    } while(arr.every(function(v, i){ return v === correctOrder[i]; }) && attempts < 20);
+    return arr;
+  }
+
+  function openPuzzle(beat){
+    currentPuzzleBeat = beat;
+    assembledIndices = [];
+    selectedChoice = null;
+    selectedDigits = [];
+    selectedIcon = null;
+    if(beat.kind === 'reorder' || !beat.kind){
+      poolOrder = shuffledDifferentFrom(beat.order);
+    }
+    puzzleTitle.textContent = beat.title;
+    puzzleDesc.textContent = beat.desc;
+    puzzleError.textContent = '';
+    solvedStamp.classList.remove('show');
+    buildPuzzleBody();
+    puzzleOverlay.classList.add('show');
+  }
+
+  function buildPuzzleBody(){
+    puzzleBody.innerHTML = '';
+    var kind = currentPuzzleBeat.kind || 'reorder';
+    if(kind === 'reorder'){
+      var assembledRow = document.createElement('div');
+      assembledRow.className = 'assembled-row';
+      assembledRow.id = 'assembled-row';
+      puzzleBody.appendChild(assembledRow);
+      var poolRow = document.createElement('div');
+      poolRow.className = 'pool-row';
+      poolRow.id = 'pool-row';
+      puzzleBody.appendChild(poolRow);
+      renderFragments();
+    } else if(kind === 'choice'){
+      var cluesBox = document.createElement('div');
+      cluesBox.className = 'clue-box';
+      currentPuzzleBeat.clues.forEach(function(c){
+        var p = document.createElement('div');
+        p.className = 'clue-line';
+        p.textContent = c;
+        cluesBox.appendChild(p);
+      });
+      puzzleBody.appendChild(cluesBox);
+
+      var optWrap = document.createElement('div');
+      optWrap.className = 'option-list';
+      optWrap.id = 'option-list';
+      puzzleBody.appendChild(optWrap);
+      renderChoices();
+    } else if(kind === 'plate'){
+      var cluesBox2 = document.createElement('div');
+      cluesBox2.className = 'clue-box';
+      currentPuzzleBeat.clues.forEach(function(c){
+        var p = document.createElement('div');
+        p.className = 'clue-line';
+        p.textContent = c;
+        cluesBox2.appendChild(p);
+      });
+      puzzleBody.appendChild(cluesBox2);
+
+      var digitLabel = document.createElement('div');
+      digitLabel.className = 'puzzle-subhead';
+      digitLabel.textContent = 'Pick the two digits (they summed to 7):';
+      puzzleBody.appendChild(digitLabel);
+
+      var digitRow = document.createElement('div');
+      digitRow.className = 'pool-row';
+      digitRow.id = 'digit-row';
+      puzzleBody.appendChild(digitRow);
+
+      var iconLabel = document.createElement('div');
+      iconLabel.className = 'puzzle-subhead';
+      iconLabel.textContent = 'Pick the bumper sticker she remembers:';
+      puzzleBody.appendChild(iconLabel);
+
+      var iconRow = document.createElement('div');
+      iconRow.className = 'pool-row';
+      iconRow.id = 'icon-row';
+      puzzleBody.appendChild(iconRow);
+
+      renderPlate();
+    }
+  }
+
+  function renderFragments(){
+    var assembledRow = document.getElementById('assembled-row');
+    var poolRow = document.getElementById('pool-row');
+    assembledRow.innerHTML = '';
+    poolRow.innerHTML = '';
+
+    assembledIndices.forEach(function(fragIdx){
+      var chip = document.createElement('div');
+      chip.className = 'frag placed';
+      chip.textContent = currentPuzzleBeat.fragments[fragIdx];
+      chip.addEventListener('click', function(){
+        assembledIndices = assembledIndices.filter(function(i){ return i !== fragIdx; });
+        renderFragments();
+      });
+      assembledRow.appendChild(chip);
+    });
+
+    poolOrder.forEach(function(fragIdx){
+      if(assembledIndices.indexOf(fragIdx) !== -1) return;
+      var chip = document.createElement('div');
+      chip.className = 'frag';
+      chip.textContent = currentPuzzleBeat.fragments[fragIdx];
+      chip.addEventListener('click', function(){
+        assembledIndices.push(fragIdx);
+        renderFragments();
+      });
+      poolRow.appendChild(chip);
+    });
+  }
+
+  function renderChoices(){
+    var optWrap = document.getElementById('option-list');
+    optWrap.innerHTML = '';
+    currentPuzzleBeat.options.forEach(function(opt, idx){
+      var btn = document.createElement('div');
+      btn.className = 'frag option-btn' + (selectedChoice === idx ? ' placed' : '');
+      btn.textContent = opt;
+      btn.addEventListener('click', function(){
+        selectedChoice = idx;
+        renderChoices();
+      });
+      optWrap.appendChild(btn);
+    });
+  }
+
+  function renderPlate(){
+    var digitRow = document.getElementById('digit-row');
+    var iconRow = document.getElementById('icon-row');
+    digitRow.innerHTML = '';
+    iconRow.innerHTML = '';
+
+    currentPuzzleBeat.digits.forEach(function(d){
+      var chip = document.createElement('div');
+      chip.className = 'frag' + (selectedDigits.indexOf(d) !== -1 ? ' placed' : '');
+      chip.textContent = d;
+      chip.addEventListener('click', function(){
+        if(selectedDigits.indexOf(d) !== -1){
+          selectedDigits = selectedDigits.filter(function(v){ return v !== d; });
+        } else if(selectedDigits.length < 2){
+          selectedDigits.push(d);
+        }
+        renderPlate();
+      });
+      digitRow.appendChild(chip);
+    });
+
+    currentPuzzleBeat.icons.forEach(function(ic){
+      var chip = document.createElement('div');
+      chip.className = 'frag' + (selectedIcon === ic.key ? ' placed' : '');
+      chip.textContent = ic.label;
+      chip.addEventListener('click', function(){
+        selectedIcon = ic.key;
+        renderPlate();
+      });
+      iconRow.appendChild(chip);
+    });
+  }
+
+  function checkSolved(){
+    var kind = currentPuzzleBeat.kind || 'reorder';
+    if(kind === 'reorder'){
+      if(assembledIndices.length < currentPuzzleBeat.fragments.length){
+        puzzleError.textContent = 'Place all the pieces before submitting.';
+        return false;
+      }
+      var correct = currentPuzzleBeat.order;
+      return assembledIndices.length === correct.length &&
+        assembledIndices.every(function(v, i){ return v === correct[i]; });
+    } else if(kind === 'choice'){
+      if(selectedChoice === null){
+        puzzleError.textContent = 'Pick an option before submitting.';
+        return false;
+      }
+      return selectedChoice === currentPuzzleBeat.correctIndex;
+    } else if(kind === 'plate'){
+      if(selectedDigits.length < 2 || !selectedIcon){
+        puzzleError.textContent = 'Pick two digits and a sticker before submitting.';
+        return false;
+      }
+      var wantDigits = currentPuzzleBeat.correctDigits.slice().sort();
+      var gotDigits = selectedDigits.slice().sort();
+      var digitsMatch = wantDigits.length === gotDigits.length &&
+        wantDigits.every(function(v, i){ return v === gotDigits[i]; });
+      return digitsMatch && selectedIcon === currentPuzzleBeat.correctIcon;
+    }
+    return false;
+  }
+
+  puzzleSubmit.addEventListener('click', function(){
+    var isCorrect = checkSolved();
+    if(isCorrect){
+      puzzleError.textContent = '';
+      solvedStamp.classList.add('show');
+      setTimeout(function(){
+        puzzleOverlay.classList.remove('show');
+        waitingForPuzzle = false;
+        advanceHint.style.display = 'flex';
+        beatIdx++;
+        renderBeat();
+      }, 1100);
+    } else {
+      if(!puzzleError.textContent){
+        puzzleError.textContent = 'Not quite \u2014 try again.';
+      }
+      var card = document.getElementById('puzzle-card');
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+    }
+  });
+
+  puzzleClose.addEventListener('click', function(){
+    puzzleOverlay.classList.remove('show');
+  });
+
+  /* ---------- Letter (birthday note) ---------- */
+  var LETTER_PARAS = [
+    'Hey Anushka,',
+    'This part is very much real.',
+    'This has been my extremely convoluted way of wishing you the happiest of birthdays (belatedly) and asserting once again how much value you add to my life merely by existing in it! To extract a literal reaction of \u201chappy\u201d from you, I took the aid of some of our shared beloved IPs - 3 Idiots, CID and of course, the poor guy whose unfortunate mishap created quite the memory for us.',
+    'Anyway, I won\u2019t stretch this nor will I ramble without an end in sight. Two reasons for that, primarily. 1) I\u2019ve not really left a lot unsaid haha, and while I\u2019m renowned for reiterating, you deserve reasonable breaks from the madness too, and, 2) I gotta save content ideas for the future as well; can\u2019t afford to exhaust all creative pursuits at the same time. So, here goes.',
+    'Beyond the ever-present affection, adulation and respect I have for you, I\u2019ll always associate your company with words like \u201ccomfort\u201d and \u201croutine\u201d. Now, self-declared motivational speakers love to harp about stepping out of comfort zones and breaking supposedly monotonous routines. But then, here we are. I wouldn\u2019t classify what we choose to do for each other to be wildly out-of-pattern. It has always always been about familiarity and making the everyday mundane more bearable and fun. For the longest time, the thing that\u2019s given me the most reassurance is the predictability you bring. The world can turn upside down, the North and South Poles can invert themselves, but you, you my dear friend, remain consistent, like the Equator.',
+    'When a new Marvel movie comes to town, I automatically set aside time to watch it with you, preferably first day, first show. When the grocery store at SIMC brought in a new variant of KitKat, I automatically grabbed one off the shelf. When working on college assignments dragged on and thinned patience, without a word, we could immediately procrastinate by watching an episode of The Office on your TV or jamming to When Chai Met Toast in the most off-key note possible (off-key applies to only me btw). And when things get a little too overwhelming for me to hold it together, I know I can always rely on you to help me figure things out, and even if we can\u2019t, at least I know I\u2019m not alone. This predictability keeps me grounded, keeps me sane, and most importantly, gives me immense security.',
+    'Google told me this.',
+    '__DEFINITION__',
+    'You\u2019re my emotional homeostasis :D',
+    'If I\u2019m being honest, I can wax lyrical about discovering this philosophy through a stroke of genius, but I hadn\u2019t actually considered how important or meaningful this simple gesture has been through all these years until I sat down to write this note. And delayed as it may be, I want to thank you for one of your most underappreciated qualities : your consistency in showing up.',
+    'I\u2019ll stop now, as far as this note is concerned. But like The Terminator, I\u2019ll be back. You\u2019re never getting rid of these roundabout, poetic ways in which I\u2019ll continue paying tribute to you. As always, I wish for the absolute best for you. God created you and destroyed the mould, because there will only ever be one of you.'
+  ];
+  var LETTER_DEFINITION = 'Homeostasis (noun) : is the process by which living things keep a stable inner environment. Even when the outside world changes, your body works to keep things like temperature, blood sugar, and water levels balanced.';
+
+  function buildLetterHTML(){
+    var html = '';
+    LETTER_PARAS.forEach(function(p){
+      if(p === '__DEFINITION__'){
+        html += '<p class="definition">' + LETTER_DEFINITION + '</p>';
+      } else {
+        html += '<p>' + p + '</p>';
+      }
+    });
+    html += '<p class="signoff">With love and appreciation,<br>Yours sincerely,<br>Vignesh</p>';
+    return html;
+  }
+
+  document.getElementById('letter-cta').addEventListener('click', function(){
+    document.getElementById('letter-content').innerHTML = buildLetterHTML();
+    document.getElementById('letter-overlay').classList.add('show');
+    document.getElementById('letter-paper').scrollTop = 0;
+  });
+
+  document.getElementById('letter-return').addEventListener('click', function(){
+    document.getElementById('letter-overlay').classList.remove('show');
+    document.getElementById('letter-cta-wrap').classList.remove('show');
+    waitingForLetter = false;
+    advanceHint.style.display = 'flex';
+    beatIdx++;
+    renderBeat();
+  });
+
+  /* ---------- Cover ---------- */
+  var cover = document.getElementById('cover');
+  cover.addEventListener('click', function(){
+    if(!cover.classList.contains('stamped')){
+      cover.classList.add('stamped');
+      return;
+    }
+    cover.style.display = 'none';
+    loadScene();
+  });
+
+})();
+</script>
+</body>
+</html>
